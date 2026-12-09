@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bcje3b15d33x4"]
+
+[ext_resource type="Script" uid="uid://dw3rn2bvbfv65" path="res://Scripts/gold_nugget.gd" id="1_ikbim"]
+[ext_resource type="Texture2D" uid="uid://5sa2mbpfaj5o" path="res://Assets/Objects/GoldNugget.png" id="1_sv3p1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7yqdr"]
+radius = 4.0
+
+[node name="GoldNugget" type="Area2D" unique_id=477188022]
+script = ExtResource("1_ikbim")
+
+[node name="NuggetSprite" type="Sprite2D" parent="." unique_id=1354538624]
+texture = ExtResource("1_sv3p1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1310826479]
+shape = SubResource("CircleShape2D_7yqdr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
