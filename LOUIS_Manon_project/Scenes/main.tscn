@@ -16,6 +16,9 @@ size = Vector2(20, 720)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o2mah"]
 size = Vector2(600, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_62bta"]
+size = Vector2(73, 20)
+
 [node name="main" type="Node2D" unique_id=757345695]
 script = ExtResource("1_jjvhh")
 
@@ -55,4 +58,11 @@ position = Vector2(296, 689)
 [node name="BoatTimer" type="Timer" parent="." unique_id=1519129951]
 autostart = true
 
+[node name="FinishArea" type="Area2D" parent="." unique_id=1027682602]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishArea" unique_id=160456221]
+position = Vector2(317.5, 11)
+shape = SubResource("RectangleShape2D_62bta")
+
 [connection signal="timeout" from="BoatTimer" to="." method="_on_boat_timer_timeout"]
+[connection signal="body_entered" from="FinishArea" to="." method="_on_finish_area_body_entered"]
