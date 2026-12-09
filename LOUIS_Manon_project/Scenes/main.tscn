@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dik8f18ww571g"]
+
+[ext_resource type="Texture2D" uid="uid://2qmhlfigm64v" path="res://Assets/MapBG.png" id="1_jjgbg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7yqdr"]
+size = Vector2(640, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07b84"]
+size = Vector2(20, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rtda"]
+size = Vector2(20, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o2mah"]
+size = Vector2(600, 20)
+
+[node name="main" type="Node2D" unique_id=757345695]
+
+[node name="MapBg" type="Sprite2D" parent="." unique_id=1966164302]
+position = Vector2(300, 350)
+texture = ExtResource("1_jjgbg")
+
+[node name="StopBorders" type="Node2D" parent="." unique_id=1615078735]
+
+[node name="TopBorder" type="StaticBody2D" parent="StopBorders" unique_id=1526024306]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StopBorders/TopBorder" unique_id=368939818]
+position = Vector2(300, -10)
+shape = SubResource("RectangleShape2D_7yqdr")
+
+[node name="LeftBorder" type="StaticBody2D" parent="StopBorders" unique_id=521470945]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StopBorders/LeftBorder" unique_id=1430236878]
+position = Vector2(-10, 360)
+shape = SubResource("RectangleShape2D_07b84")
+
+[node name="RightBorder" type="StaticBody2D" parent="StopBorders" unique_id=1569066591]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StopBorders/RightBorder" unique_id=1050751908]
+position = Vector2(610, 360)
+shape = SubResource("RectangleShape2D_1rtda")
+
+[node name="BottomBorder" type="StaticBody2D" parent="StopBorders" unique_id=268372280]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StopBorders/BottomBorder" unique_id=1983116298]
+position = Vector2(300, 710)
+shape = SubResource("RectangleShape2D_o2mah")
