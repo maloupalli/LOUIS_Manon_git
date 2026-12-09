@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://2qmhlfigm64v" path="res://Assets/MapBG.png" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://4vov4awy5fxm" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://bljhccdrca8yn" path="res://Scenes/character.tscn" id="2_bo1nx"]
-[ext_resource type="PackedScene" uid="uid://do6paafye0mlx" path="res://Scenes/boat.tscn" id="3_8gbba"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7yqdr"]
 size = Vector2(640, 20)
@@ -52,9 +51,6 @@ shape = SubResource("RectangleShape2D_o2mah")
 
 [node name="Character" parent="." unique_id=1961327772 instance=ExtResource("2_bo1nx")]
 position = Vector2(296, 689)
-
-[node name="Boat" parent="." unique_id=2020922635 instance=ExtResource("3_8gbba")]
-position = Vector2(574, 264)
 
 [node name="BoatTimer" type="Timer" parent="." unique_id=1519129951]
 autostart = true
