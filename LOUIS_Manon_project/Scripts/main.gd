@@ -40,9 +40,16 @@ func _on_boat_timer_timeout() -> void:
 	var starting_position : Vector2 = boat_spawn_positions.pick_random()
 	var new_boat = boat_scene.instantiate()
 	new_boat.position = starting_position
+	new_boat.player_hit.connect(_on_boat_player_hit)
 	add_child(new_boat)
 
 
-func _on_finish_area_body_entered(body: Node2D) -> void:
+func _on_finish_area_body_entered(_body: Node2D) -> void:
 	set_game_state(GameState.WON)
 	print("YOU DID IT!")
+	
+func _on_boat_player_hit() -> void:
+	set_game_state(GameState.GAMEOVER)	
+	
+	
+	

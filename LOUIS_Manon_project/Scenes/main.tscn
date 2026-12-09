@@ -79,6 +79,7 @@ position = Vector2(300, 710)
 shape = SubResource("RectangleShape2D_o2mah")
 
 [node name="BoatTimer" type="Timer" parent="." unique_id=1519129951]
+wait_time = 0.6
 autostart = true
 
 [node name="FinishArea" type="Area2D" parent="." unique_id=1027682602]
@@ -527,6 +528,18 @@ polygon = PackedVector2Array(471, 57, 469, 53, 470, 49, 474, 48, 480, 48, 482, 4
 
 [node name="CollisionPolygon2D51" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=441498978]
 polygon = PackedVector2Array(526, 26, 524, 25, 523, 23, 520, 21, 517, 15, 517, 10, 519, 6, 522, 3, 521, 1, 538, 1, 542, 6, 543, 11, 542, 16, 540, 19, 537, 23, 538, 26, 545, 28, 546, 31, 546, 35, 541, 35, 538, 35, 537, 32, 537, 29, 534, 27, 528, 28)
+
+[node name="CollisionPolygon2D52" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=790077139]
+polygon = PackedVector2Array(180, 282, 178, 279, 178, 275, 185, 274, 188, 271, 193, 271, 197, 272, 197, 277, 192, 278, 189, 279, 186, 282)
+
+[node name="CollisionPolygon2D53" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=2092202199]
+polygon = PackedVector2Array(212, 289, 212, 281, 213, 277, 218, 274, 222, 274, 227, 276, 229, 280, 229, 289, 226, 291, 221, 293, 215, 292)
+
+[node name="CollisionPolygon2D54" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=2021558275]
+polygon = PackedVector2Array(398, 279, 397, 275, 398, 272, 402, 271, 404, 272, 405, 276, 406, 278, 413, 280, 416, 278, 420, 278, 423, 280, 429, 280, 435, 279, 435, 275, 437, 273, 442, 274, 444, 277, 443, 280, 439, 281, 435, 280, 423, 282, 422, 285, 417, 285, 414, 283, 411, 281, 404, 278)
+
+[node name="CollisionPolygon2D55" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=1747187894]
+polygon = PackedVector2Array(480, 290, 479, 281, 481, 277, 486, 275, 491, 275, 494, 277, 496, 279, 497, 287, 497, 290, 492, 293, 489, 294, 483, 292)
 
 [connection signal="timeout" from="BoatTimer" to="." method="_on_boat_timer_timeout"]
 [connection signal="body_entered" from="FinishArea" to="." method="_on_finish_area_body_entered"]
