@@ -79,7 +79,7 @@ position = Vector2(300, 710)
 shape = SubResource("RectangleShape2D_o2mah")
 
 [node name="BoatTimer" type="Timer" parent="." unique_id=1519129951]
-wait_time = 0.6
+wait_time = 0.4
 autostart = true
 
 [node name="FinishArea" type="Area2D" parent="." unique_id=1027682602]
