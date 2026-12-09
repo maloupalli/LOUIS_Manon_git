@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dik8f18ww571g"]
 
 [ext_resource type="Texture2D" uid="uid://2qmhlfigm64v" path="res://Assets/MapBG.png" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://bljhccdrca8yn" path="res://Scenes/character.tscn" id="2_bo1nx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7yqdr"]
 size = Vector2(640, 20)
@@ -45,3 +46,6 @@ shape = SubResource("RectangleShape2D_1rtda")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StopBorders/BottomBorder" unique_id=1983116298]
 position = Vector2(300, 710)
 shape = SubResource("RectangleShape2D_o2mah")
+
+[node name="Character" parent="." unique_id=1961327772 instance=ExtResource("2_bo1nx")]
+position = Vector2(296, 689)
