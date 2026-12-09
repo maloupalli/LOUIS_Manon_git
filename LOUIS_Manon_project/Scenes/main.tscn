@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dik8f18ww571g"]
 
 [ext_resource type="Texture2D" uid="uid://2qmhlfigm64v" path="res://Assets/MapBG.png" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://4vov4awy5fxm" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://bljhccdrca8yn" path="res://Scenes/character.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://do6paafye0mlx" path="res://Scenes/boat.tscn" id="3_8gbba"]
 
@@ -17,6 +18,7 @@ size = Vector2(20, 720)
 size = Vector2(600, 20)
 
 [node name="main" type="Node2D" unique_id=757345695]
+script = ExtResource("1_jjvhh")
 
 [node name="MapBg" type="Sprite2D" parent="." unique_id=1966164302]
 position = Vector2(300, 350)
@@ -53,3 +55,8 @@ position = Vector2(296, 689)
 
 [node name="Boat" parent="." unique_id=2020922635 instance=ExtResource("3_8gbba")]
 position = Vector2(574, 264)
+
+[node name="BoatTimer" type="Timer" parent="." unique_id=1519129951]
+autostart = true
+
+[connection signal="timeout" from="BoatTimer" to="." method="_on_boat_timer_timeout"]
