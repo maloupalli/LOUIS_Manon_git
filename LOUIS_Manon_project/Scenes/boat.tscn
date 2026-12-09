@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://do6paafye0mlx"]
+
+[ext_resource type="Texture2D" uid="uid://bs56ky585srmu" path="res://Assets/Objects/YellowBoat.png" id="1_d82p8"]
+[ext_resource type="Script" uid="uid://cbs2l8x8pj0cy" path="res://Scripts/boat.gd" id="1_g7r5y"]
+
+[node name="Boat" type="Area2D" unique_id=2020922635]
+script = ExtResource("1_g7r5y")
+
+[node name="BoatSprite" type="Sprite2D" parent="." unique_id=1512252900]
+texture = ExtResource("1_d82p8")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=724443128]
+polygon = PackedVector2Array(-20, -3, -16, -7, -14, -7, 17, -7, 19, -6, 19, 3, 16, 6, -14, 6, -20, 2)
