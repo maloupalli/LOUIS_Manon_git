@@ -541,5 +541,31 @@ polygon = PackedVector2Array(398, 279, 397, 275, 398, 272, 402, 271, 404, 272, 4
 [node name="CollisionPolygon2D55" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=1747187894]
 polygon = PackedVector2Array(480, 290, 479, 281, 481, 277, 486, 275, 491, 275, 494, 277, 496, 279, 497, 287, 497, 290, 492, 293, 489, 294, 483, 292)
 
+[node name="BoatSpawners" type="Node2D" parent="." unique_id=904647112]
+
+[node name="Marker2D" type="Marker2D" parent="BoatSpawners" unique_id=1830209174]
+position = Vector2(638, 121)
+
+[node name="Marker2D2" type="Marker2D" parent="BoatSpawners" unique_id=74146991]
+position = Vector2(639, 217)
+
+[node name="Marker2D3" type="Marker2D" parent="BoatSpawners" unique_id=529454164]
+position = Vector2(-44, 169)
+
+[node name="Marker2D4" type="Marker2D" parent="BoatSpawners" unique_id=18130894]
+position = Vector2(-45, 264)
+
+[node name="Marker2D5" type="Marker2D" parent="BoatSpawners" unique_id=771310890]
+position = Vector2(-41, 304)
+
+[node name="Marker2D6" type="Marker2D" parent="BoatSpawners" unique_id=1834861329]
+position = Vector2(639, 470)
+
+[node name="Marker2D7" type="Marker2D" parent="BoatSpawners" unique_id=396359741]
+position = Vector2(-37, 515)
+
+[node name="Marker2D8" type="Marker2D" parent="BoatSpawners" unique_id=1235129158]
+position = Vector2(640, 562)
+
 [connection signal="timeout" from="BoatTimer" to="." method="_on_boat_timer_timeout"]
 [connection signal="body_entered" from="FinishArea" to="." method="_on_finish_area_body_entered"]

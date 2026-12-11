@@ -2,7 +2,7 @@ extends Area2D
 
 signal player_hit
 var direction : Vector2 = Vector2.LEFT
-var speed : int = 150
+@export var boat_speed : float = 150.0
 var colours : Array = [preload("res://Assets/Objects/YellowBoat.png"), preload("res://Assets/Objects/RedBoat.png")]
 
 func _ready() -> void:
@@ -12,7 +12,7 @@ func _ready() -> void:
 	$BoatSprite.texture = colours.pick_random()
 
 func _process(delta: float) -> void:
-	position += direction * speed * delta
+	position += direction * boat_speed * delta
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
