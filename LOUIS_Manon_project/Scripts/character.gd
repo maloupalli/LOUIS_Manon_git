@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Violet
 
 var direction : Vector2
 @export var character_speed: float = 80.0

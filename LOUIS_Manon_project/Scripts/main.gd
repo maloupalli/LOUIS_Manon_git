@@ -20,7 +20,7 @@ var current_game_state : GameState = GameState.PLAYING
 var current_game_screen: Control = null
 @onready var hud_layer: CanvasLayer = $HUDLayers
 
-## Array of positions for the spawning gold 
+## Array of positions for the spawning gold // tried to replace it like I did with the boat spawner but couldn't find a way to make it work
 var gold_spawn_positions : Array[Vector2] = [
 	Vector2(130, 9), Vector2(198, 29), Vector2(33, 49), Vector2(529, 52), Vector2(250, 145),
 	Vector2(42, 189), Vector2(522, 213), Vector2(48, 306), Vector2(53, 371), Vector2(427, 353), 
