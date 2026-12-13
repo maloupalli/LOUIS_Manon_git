@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://2qmhlfigm64v" path="res://Assets/MapBG.png" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://4vov4awy5fxm" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://bljhccdrca8yn" path="res://Scenes/character.tscn" id="2_bo1nx"]
+[ext_resource type="FontFile" uid="uid://d1mnnuwhif7ra" path="res://Assets/Font/dogicapixel.ttf" id="3_wsu2k"]
 [ext_resource type="Texture2D" uid="uid://b7shsgasji6s4" path="res://Assets/Objects/RedHouse.png" id="4_6iyac"]
 [ext_resource type="Texture2D" uid="uid://reey20u57816" path="res://Assets/Objects/Bench.png" id="5_fdnlq"]
 [ext_resource type="Texture2D" uid="uid://5l4ivxti0p3u" path="res://Assets/Objects/FlowerPlanter.png" id="6_jkdf5"]
@@ -12,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://c22ijbrigwqmq" path="res://Assets/Objects/WaterBarrel.png" id="10_b3802"]
 [ext_resource type="Texture2D" uid="uid://cwq88fdf4xpsx" path="res://Assets/Objects/Cow.png" id="11_fevyy"]
 [ext_resource type="Texture2D" uid="uid://bqhdq5fuvd35k" path="res://Assets/Objects/TreeTrunk.png" id="12_hibaj"]
+[ext_resource type="Texture2D" uid="uid://b4onx6jb4ecgl" path="res://Assets/Objects/DirectionSignLeft.png" id="13_jkdf5"]
+[ext_resource type="Texture2D" uid="uid://dvbm0lqxn15sj" path="res://Assets/Objects/DirectionSignRight.png" id="14_wsu2k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7yqdr"]
 size = Vector2(640, 20)
@@ -39,6 +42,12 @@ size = Vector2(13, 11)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a60vy"]
 size = Vector2(13, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lncph"]
+size = Vector2(94.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tm1c8"]
+size = Vector2(0.5, 40)
 
 [node name="main" type="Node2D" unique_id=757345695]
 script = ExtResource("1_jjvhh")
@@ -90,6 +99,24 @@ position = Vector2(317.5, 11)
 shape = SubResource("RectangleShape2D_62bta")
 
 [node name="HUDLayers" type="CanvasLayer" parent="." unique_id=1426686408]
+
+[node name="TimeCount" type="Label" parent="HUDLayers" unique_id=1116055738]
+offset_left = 430.0
+offset_top = 8.0
+offset_right = 464.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("3_wsu2k")
+theme_override_font_sizes/font_size = 14
+text = "0"
+
+[node name="GoldCount" type="Label" parent="HUDLayers" unique_id=369780153]
+offset_left = 430.0
+offset_top = 23.0
+offset_right = 464.0
+offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("3_wsu2k")
+theme_override_font_sizes/font_size = 14
+text = "0"
 
 [node name="MapObjects" type="Node2D" parent="." unique_id=1325650860]
 y_sort_enabled = true
@@ -343,11 +370,11 @@ position = Vector2(40, 41)
 texture = ExtResource("11_fevyy")
 
 [node name="Tree5" type="Sprite2D" parent="MapObjects" unique_id=1663719364]
-position = Vector2(530, 14)
+position = Vector2(516, 14)
 texture = ExtResource("8_k12tt")
 
 [node name="Bush47" type="Sprite2D" parent="MapObjects" unique_id=557443022]
-position = Vector2(542, 31)
+position = Vector2(528, 31)
 texture = ExtResource("9_h1bgf")
 
 [node name="Bush48" type="Sprite2D" parent="MapObjects" unique_id=1711418468]
@@ -357,6 +384,14 @@ texture = ExtResource("9_h1bgf")
 [node name="TreeTrunk" type="Sprite2D" parent="MapObjects" unique_id=1574317047]
 position = Vector2(485, 53)
 texture = ExtResource("12_hibaj")
+
+[node name="DirectionSignLeft" type="Sprite2D" parent="MapObjects" unique_id=466441214]
+position = Vector2(358, 80)
+texture = ExtResource("13_jkdf5")
+
+[node name="DirectionSignRight" type="Sprite2D" parent="MapObjects" unique_id=1819358091]
+position = Vector2(274, 29)
+texture = ExtResource("14_wsu2k")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="MapObjects" unique_id=1306879068]
 
@@ -527,6 +562,7 @@ polygon = PackedVector2Array(406, 79, 402, 82, 396, 82, 390, 80, 386, 80, 384, 8
 polygon = PackedVector2Array(471, 57, 469, 53, 470, 49, 474, 48, 480, 48, 482, 47, 485, 45, 490, 46, 491, 48, 490, 52, 491, 55, 489, 58, 488, 61, 484, 61, 481, 59, 480, 57, 475, 57)
 
 [node name="CollisionPolygon2D51" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=441498978]
+position = Vector2(-14, 0)
 polygon = PackedVector2Array(526, 26, 524, 25, 523, 23, 520, 21, 517, 15, 517, 10, 519, 6, 522, 3, 521, 1, 538, 1, 542, 6, 543, 11, 542, 16, 540, 19, 537, 23, 538, 26, 545, 28, 546, 31, 546, 35, 541, 35, 538, 35, 537, 32, 537, 29, 534, 27, 528, 28)
 
 [node name="CollisionPolygon2D52" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=790077139]
@@ -540,6 +576,20 @@ polygon = PackedVector2Array(398, 279, 397, 275, 398, 272, 402, 271, 404, 272, 4
 
 [node name="CollisionPolygon2D55" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=1747187894]
 polygon = PackedVector2Array(480, 290, 479, 281, 481, 277, 486, 275, 491, 275, 494, 277, 496, 279, 497, 287, 497, 290, 492, 293, 489, 294, 483, 292)
+
+[node name="CollisionPolygon2D56" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=1953878720]
+polygon = PackedVector2Array(355, 75, 352, 78, 354, 82, 358, 82, 358, 84, 361, 84, 361, 81, 365, 81, 364, 76, 360, 74)
+
+[node name="CollisionPolygon2D57" type="CollisionPolygon2D" parent="MapObjects/StaticBody2D" unique_id=2092002026]
+polygon = PackedVector2Array(267, 30, 268, 24, 272, 22, 277, 23, 281, 27, 277, 32, 274, 32, 274, 33, 272, 33, 271, 30)
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="MapObjects/StaticBody2D" unique_id=1205221564]
+position = Vector2(441.25, 39.75)
+shape = SubResource("RectangleShape2D_lncph")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="MapObjects/StaticBody2D" unique_id=1636072975]
+position = Vector2(488, 20)
+shape = SubResource("RectangleShape2D_tm1c8")
 
 [node name="BoatSpawners" type="Node2D" parent="." unique_id=904647112]
 
@@ -567,5 +617,9 @@ position = Vector2(-37, 515)
 [node name="Marker2D8" type="Marker2D" parent="BoatSpawners" unique_id=1235129158]
 position = Vector2(640, 562)
 
+[node name="GameTimer" type="Timer" parent="." unique_id=453626870]
+autostart = true
+
 [connection signal="timeout" from="BoatTimer" to="." method="_on_boat_timer_timeout"]
 [connection signal="body_entered" from="FinishArea" to="." method="_on_finish_area_body_entered"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
