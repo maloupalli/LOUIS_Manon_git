@@ -264,6 +264,7 @@ size = Vector2(12, 5)
 
 [node name="Character" type="CharacterBody2D" unique_id=1961327772]
 script = ExtResource("1_ushfy")
+character_speed = 50.0
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=660834465]
 sprite_frames = SubResource("SpriteFrames_7yqdr")

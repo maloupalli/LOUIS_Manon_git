@@ -5,6 +5,8 @@ var gold_count: int = 0
 
 ## To instanciate the boat scene in main
 const boat_scene : PackedScene = preload("res://Scenes/boat.tscn")
+## To instanciate gold nuggets
+const gold_nugget : PackedScene = preload("res://Scenes/gold_nugget.tscn")
 
 ## Array of positions for the spawning boats // changed method on Elise's suggestion
 #var boat_spawn_positions : Array[Vector2] = [
@@ -20,7 +22,7 @@ var current_game_state : GameState = GameState.PLAYING
 var current_game_screen: Control = null
 @onready var hud_layer: CanvasLayer = $HUDLayers
 
-## Array of positions for the spawning gold // tried to replace it like I did with the boat spawner but couldn't find a way to make it work
+## Array of positions for the spawning gold // tried to replace it like I did with the boat spawners but couldn't find a way to make it work
 var gold_spawn_positions : Array[Vector2] = [
 	Vector2(130, 9), Vector2(198, 29), Vector2(33, 49), Vector2(529, 52), Vector2(250, 145),
 	Vector2(42, 189), Vector2(522, 213), Vector2(48, 306), Vector2(53, 371), Vector2(427, 353), 
@@ -28,9 +30,6 @@ var gold_spawn_positions : Array[Vector2] = [
 	Vector2(268, 600), Vector2(136, 615), Vector2(24, 665), Vector2(468, 681), Vector2(361, 252),
 	Vector2(345, 497), Vector2(564, 284), Vector2(401, 43), Vector2(295, 281)
 ]
-
-## To instanciate gold nuggets
-const gold_nugget : PackedScene = preload("res://Scenes/gold_nugget.tscn")
 
 func _ready() -> void:
 	###test###
@@ -49,8 +48,7 @@ func set_game_state(new_state: GameState) -> void:
 			hud_layer.add_child(current_game_screen)
 		GameState.WON: 
 			current_game_screen = win_scene.instantiate()
-			hud_layer.add_child(current_game_screen)
-			
+			hud_layer.add_child(current_game_screen)	
 
 func _on_boat_timer_timeout() -> void:
 	var starting_position = $BoatSpawners.get_children().pick_random()
@@ -59,10 +57,9 @@ func _on_boat_timer_timeout() -> void:
 	new_boat.player_hit.connect(_on_boat_player_hit)
 	add_child(new_boat)
 
-
 func _on_finish_area_body_entered(_body: Node2D) -> void:
 	set_game_state(GameState.WON)
-	print("YOU DID IT!")
+	#print("YOU DID IT!")
 	
 func _on_boat_player_hit() -> void:
 	set_game_state(GameState.GAMEOVER)	

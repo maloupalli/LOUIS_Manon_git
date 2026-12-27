@@ -5,6 +5,7 @@
 
 [node name="Boat" type="Area2D" unique_id=2020922635]
 script = ExtResource("1_g7r5y")
+boat_speed = 120.0
 
 [node name="BoatSprite" type="Sprite2D" parent="." unique_id=1512252900]
 texture = ExtResource("1_d82p8")

@@ -12,7 +12,6 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 ## animated sprite made with a tutorial nammed in the assets credits txt
-
 func update_animation():
 	if direction == Vector2(0, 0):
 		violet.play("idle")
